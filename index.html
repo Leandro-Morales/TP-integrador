@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCESO RESTRINGIDO | Escape Room</title>
+
+    <!-- Fuentes Google (estilo hacker/tech) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Overlay de scanlines (efecto CRT solo en modo oscuro) -->
+    <div class="scanlines" id="scanlines"></div>
+
+    <!-- Contenedor de notificaciones toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header__glitch-wrapper">
+            <h1 class="header__title glitch" data-text="ACCESO RESTRINGIDO">
+                ACCESO RESTRINGIDO
+            </h1>
+        </div>
+        <p class="header__subtitle">Sistema Bloqueado — Nivel de seguridad: ALTO</p>
+
+        <!-- Barra de progreso (3 desafíos) -->
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-bar__segment" data-segment="1"></div>
+            <div class="progress-bar__segment" data-segment="2"></div>
+            <div class="progress-bar__segment" data-segment="3"></div>
+        </div>
+
+        <!-- Toggle modo oscuro/claro -->
+        <button class="theme-toggle" id="themeToggle" title="Cambiar modo claro/oscuro" aria-label="Cambiar modo de color">
+            <span class="theme-toggle__icon" id="themeIcon">☀️</span>
+            <span class="theme-toggle__text" id="themeText">Modo Claro</span>
+        </button>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main class="main">
+
+        <!-- ===== DESAFÍO 1: Secuencia de clicks ===== -->
+        <section class="challenge-card challenge-card--active" id="challenge1">
+            <div class="challenge-card__header">
+                <span class="challenge-card__badge">DESAFÍO 1</span>
+                <h2 class="challenge-card__title">Secuencia de Activación</h2>
+            </div>
+            <p class="challenge-card__hint">
+                🕵️ El orden correcto no es 1-2-3-4.<br>
+            </p>
+            <div class="sequence-buttons" id="sequenceButtons">
+                <button class="seq-btn" data-index="1" aria-label="Botón 1">1</button>
+                <button class="seq-btn" data-index="2" aria-label="Botón 2">2</button>
+                <button class="seq-btn" data-index="3" aria-label="Botón 3">3</button>
+                <button class="seq-btn" data-index="4" aria-label="Botón 4">4</button>
+            </div>
+            <p class="challenge-card__status" id="seqStatus">Esperando secuencia...</p>
+        </section>
+
+        <!-- ===== DESAFÍO 2: Adivinanza ===== -->
+        <section class="challenge-card challenge-card--locked" id="challenge2">
+            <div class="challenge-card__overlay">
+                <span class="challenge-card__lock-icon">🔒</span>
+                <p>Completa el Desafío 1 para desbloquear</p>
+            </div>
+            <div class="challenge-card__header">
+                <span class="challenge-card__badge">DESAFÍO 2</span>
+                <h2 class="challenge-card__title">El Enigma</h2>
+            </div>
+            <p class="challenge-card__riddle" id="riddleText">
+                "Soy un farol en la noche oscura,<br>
+                no tengo fuego ni tengo llama.<br>
+                Los poetas me cantan, los lobos me aúllan.<br>
+                <strong>¿Qué soy?</strong>"
+            </p>
+            <div class="challenge-card__input-group">
+                <input
+                type="text"
+                class="input"
+                id="riddleInput"
+                placeholder="Escribe tu respuesta..."
+                aria-label="Respuesta del enigma"
+                disabled
+                >
+                <button class="btn btn--verify" id="riddleBtn" disabled>Verificar</button>
+            </div>
+            <p class="challenge-card__status" id="riddleStatus"></p>
+        </section>
+
+        <!-- ===== DESAFÍO 3: Código + botón bloqueado ===== -->
+        <section class="challenge-card challenge-card--locked" id="challenge3">
+            <div class="challenge-card__overlay">
+                <span class="challenge-card__lock-icon">🔒</span>
+                <p>Completa el Desafío 2 para desbloquear</p>
+            </div>
+            <div class="challenge-card__header">
+                <span class="challenge-card__badge">DESAFÍO 3</span>
+                <h2 class="challenge-card__title">Código de Acceso</h2>
+            </div>
+            <p class="challenge-card__hint" id="codeHint" style="display:none;">
+                🔑 Pista: "Cuando el sol y la luna se encuentran, nace el..."
+            </p>
+            <div class="challenge-card__input-group">
+                <input
+                type="text"
+                class="input"
+                id="codeInput"
+                placeholder="Ingresa el código secreto..."
+                aria-label="Código de acceso"
+                disabled
+                >
+                <button class="btn btn--danger btn--blocked" id="unlockBtn" disabled>
+                    DESBLOQUEAR SISTEMA
+                </button>
+            </div>
+            <p class="challenge-card__status" id="codeStatus"></p>
+        </section>
+
+        <!-- ===== CONTENIDO OCULTO: Se revela al final ===== -->
+        <section class="hidden-content" id="hiddenContent">
+            <div class="hidden-content__header">
+                <span class="hidden-content__icon">✅</span>
+                <h2 class="hidden-content__title">ACCESO CONCEDIDO</h2>
+                <p class="hidden-content__subtitle">Bienvenido, Agente. Los archivos clasificados están a tu disposición.</p>
+            </div>
+
+            <div class="classified-files">
+                <h3>📁 ARCHIVOS CLASIFICADOS</h3>
+                <div class="file-card">
+                    <h4>📄 Operación Nocturna</h4>
+                    <p>La misión ha sido completada con éxito. Todos los sistemas están bajo nuestro control.</p>
+                    <span class="file-card__stamp">CONFIDENCIAL</span>
+                </div>
+                <div class="file-card">
+                    <h4>📄 Protocolo Eclipse</h4>
+                    <p>El protocolo se activará en la próxima fase lunar. Coordenadas enviadas por canal seguro.</p>
+                    <span class="file-card__stamp">ULTRA SECRETO</span>
+                </div>
+            </div>
+
+            <!-- Formulario de contacto (desbloqueado) -->
+            <div class="contact-section" id="contactSection">
+                <h3>📬 Contacto Seguro</h3>
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nombre en clave</label>
+                        <input type="text" id="name" class="input" placeholder="Ej: Agente Delta" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo cifrado</label>
+                        <input type="email" id="email" class="input" placeholder="agente@secreto.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" class="input input--textarea" rows="4" placeholder="Tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--send">ENVIAR MENSAJE CIFRADO</button>
+                </form>
+                <p class="form-feedback" id="formFeedback" style="display:none;"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <p>&copy; 2026 — Sistema de Acceso Restringido v3.7</p>
+        <p class="footer__tagline">Diseñado para mentes curiosas 🧩</p>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
